@@ -41,3 +41,25 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## SBOM en kwetsbaarheden
+
+Dit project houdt een **SBOM** (Software Bill of Materials) bij in
+[`sbom.cdx.json`](./sbom.cdx.json) — CycloneDX-formaat, gegenereerd met
+[OWASP cdxgen](https://github.com/CycloneDX/cdxgen). De SBOM is de bron voor de
+centrale kwetsbaarheidsmonitoring (`sbom-monitor`).
+
+- `npm run sbom` — (her)genereert `sbom.cdx.json`
+- `npm run sbom:check` — faalt als de SBOM niet meer klopt (gebruikt in CI)
+
+De SBOM wordt automatisch bijgewerkt bij elke wijziging aan `package.json` of
+`package-lock.json`:
+
+- **lokaal** via de pre-commit hook in [`.githooks/`](./.githooks) — eenmalig
+  activeren met `npm install` (of `npm run prepare`), die zet `core.hooksPath`;
+- **in CI** via [`.github/workflows/sbom.yml`](./.github/workflows/sbom.yml) als
+  vangnet (o.a. voor Dependabot-merges).
+
+De generator leest enkel de lockfile (`--lifecycle pre-build`) en maakt de
+output deterministisch, zodat `sbom.cdx.json` alleen wijzigt als de
+dependencies echt wijzigen.

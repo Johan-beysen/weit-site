@@ -10,7 +10,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types"
+    "generate-types": "wrangler types",
+    "sbom": "node tools/generate-sbom.mjs",
+    "sbom:check": "node tools/generate-sbom.mjs --check",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.7.0",

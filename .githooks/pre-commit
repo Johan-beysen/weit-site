@@ -1,0 +1,13 @@
+#!/bin/sh
+# Houdt de SBOM automatisch bij: wijzigt package.json of package-lock.json
+# in deze commit, dan wordt sbom.cdx.json opnieuw gegenereerd (OWASP cdxgen,
+# deterministisch) en mee gecommit.
+
+if git diff --cached --name-only | grep -qE '^package(-lock)?\.json$'; then
+  echo "• package(-lock).json gewijzigd → SBOM bijwerken…"
+  npm run --silent sbom || {
+    echo "✗ SBOM genereren mislukt - commit afgebroken." >&2
+    exit 1
+  }
+  git add sbom.cdx.json
+fi
