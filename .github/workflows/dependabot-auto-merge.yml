@@ -1,0 +1,33 @@
+name: Dependabot auto-merge
+
+# Mergt automatisch Dependabot-PR's voor patch- en minor-updates.
+# Major-updates blijven openstaan voor handmatige review.
+# Public repos met "Allow auto-merge" aan: CI-gated via --auto.
+# Private repos (Free-plan, geen auto-merge): valt terug op directe merge.
+
+on: pull_request_target
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dependabot-metadata ophalen
+        id: meta
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Auto-merge voor patch & minor
+        if: steps.meta.outputs.update-type == 'version-update:semver-patch' || steps.meta.outputs.update-type == 'version-update:semver-minor'
+        run: |
+          # --auto werkt op public repos (mét CI-gating). Op private repos
+          # zonder betaald plan is auto-merge niet toegestaan -> direct mergen.
+          URL="${{ github.event.pull_request.html_url }}"
+          gh pr merge --auto --squash "$URL" || gh pr merge --squash "$URL"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
