@@ -20,11 +20,10 @@ export default defineConfig({
       assetsInlineLimit: 0,
     },
   },
-  // Voorkomt dat de adapter een Cloudflare KV SESSION binding aanmaakt die we niet gebruiken
-  // (auth loopt via Supabase SSR cookies, niet via Astro.session)
-  session: {
-    driver: 'cookie',
-  },
+  // We gebruiken Astro.session niet (auth loopt via Supabase SSR cookies). Met
+  // session: false maakt de @astrojs/cloudflare-adapter geen Cloudflare KV
+  // SESSION-binding aan en blijft de session-runtime uit de Worker-bundle.
+  session: false,
   // Oude URL van het cyberveiligheidsplan (heette eerst "nulmeting"). De
   // Cloudflare-adapter zet dit om naar een echte 301 in dist/_redirects.
   redirects: {

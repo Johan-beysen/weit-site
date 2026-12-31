@@ -29,3 +29,10 @@ PROJECT_REVIEW.md
 
 # lokale Wrangler-state
 .wrangler/
+
+worker-configuration.d.ts
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
