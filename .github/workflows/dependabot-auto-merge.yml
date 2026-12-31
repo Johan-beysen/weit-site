@@ -10,6 +10,7 @@ on: pull_request_target
 permissions:
   contents: write
   pull-requests: write
+  actions: write # nodig om de vervolgworkflows te starten
 
 jobs:
   auto-merge:
@@ -23,6 +24,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Auto-merge voor patch & minor
+        id: merge
         if: steps.meta.outputs.update-type == 'version-update:semver-patch' || steps.meta.outputs.update-type == 'version-update:semver-minor'
         run: |
           # --auto werkt op public repos (mét CI-gating). Op private repos
@@ -31,3 +33,26 @@ jobs:
           gh pr merge --auto --squash "$URL" || gh pr merge --squash "$URL"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Een merge met GITHUB_TOKEN start geen push-workflows; workflow_dispatch
+      # mag wel. Daarom starten we ze hier zelf, zodra de PR echt gemerged is.
+      - name: Vervolgworkflows starten
+        if: steps.merge.outcome == 'success'
+        run: |
+          for _ in $(seq 30); do
+            state=$(gh pr view "$URL" --json state --jq .state)
+            [ "$state" = "MERGED" ] && break
+            sleep 10
+          done
+          if [ "$state" != "MERGED" ]; then
+            echo "::warning::PR na 5 minuten nog niet gemerged; start zelf: $WORKFLOWS"
+            exit 0
+          fi
+          for wf in $WORKFLOWS; do
+            gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" --ref "$BASE"
+          done
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          URL: ${{ github.event.pull_request.html_url }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          WORKFLOWS: sbom.yml deploy.yml

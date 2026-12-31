@@ -3,6 +3,12 @@ name: Deploy to Cloudflare Workers
 on:
   push:
     branches: [main]
+  workflow_dispatch: # gestart door dependabot-auto-merge.yml
+
+# Nooit twee deploys tegelijk, zodat een oudere build geen nieuwere overschrijft.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
