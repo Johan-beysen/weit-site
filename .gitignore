@@ -26,3 +26,6 @@ pnpm-debug.log*
 # local notes
 todo/
 PROJECT_REVIEW.md
+
+# lokale Wrangler-state
+.wrangler/
