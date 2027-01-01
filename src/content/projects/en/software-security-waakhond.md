@@ -1,8 +1,8 @@
 ---
-title: "SBOM Monitor"
+title: "Software Security Watchdog"
 category: "security / automation"
 year: 2026
-summary: "A daily check for vulnerable software in my projects, with a single overview in Discord. Built from existing, open building blocks - and just enough custom code to make them work the way I want."
+summary: "Most software is built from parts made by others. This watchdog checks every day whether those parts contain known security flaws, and raises the alarm when needed. Built from existing, open building blocks and just enough custom code to make it work the way I want."
 stack: ["Cloudflare Workers", "TypeScript", "Cloudflare D1", "CycloneDX", "OWASP cdxgen", "OSV.dev", "GitHub Actions", "Discord"]
 ---
 
@@ -11,6 +11,11 @@ stack: ["Cloudflare Workers", "TypeScript", "Cloudflare D1", "CycloneDX", "OWASP
 Only a small part of a modern website or application is your own code. The rest is packages written by others, which in turn use packages written by others. Across my six projects, that adds up to almost 800.
 
 What is safe today can have a known vulnerability tomorrow, without a single character of your project changing. So the question is not only "is this secure at delivery?", but also: **who notices when that changes?**
+
+<figure>
+  <img src="/projects/software-security-waakhond/hoe-het-werkt-en.svg" alt="Diagram: the ingredient list of your project and a database of known flaws feed the Software Security Watchdog, which compares them every day and produces a notification, a dashboard and an action item" width="640" height="400" loading="lazy" />
+  <figcaption>How it works, in one picture.</figcaption>
+</figure>
 
 ## First, look at what already exists
 
@@ -46,6 +51,16 @@ The sauce is in the details:
 - **Notifications when I want them.** They arrive in my own channel, once a day, at a time that suits me. That way alerts can stay on without getting in my way.
 - **Also what falls outside the lines.** A script loaded straight from a CDN is not in any package list. I can add parts like that to the SBOM myself, so they simply get checked along with the rest.
 - **A memory.** A private dashboard shows what is open, what has been resolved and how that evolves. With a button to scan again right away, because after an update I do not want to wait until tomorrow.
+
+<figure>
+  <img src="/projects/software-security-waakhond/melding.webp" alt="Example of two notifications: a critical vulnerability in a project called webshop with the version that fixes it, and the daily overview with a status per project" width="720" height="392" loading="lazy" />
+  <figcaption>What a notification looks like (in Dutch). Recreated example with fictional projects.</figcaption>
+</figure>
+
+<figure>
+  <img src="/projects/software-security-waakhond/dashboard.webp" alt="Dashboard with the number of open and resolved vulnerabilities, the breakdown by severity, the trend over time and the details per project" width="1100" height="1030" loading="lazy" />
+  <figcaption>The dashboard (in Dutch), with fictional projects and figures.</figcaption>
+</figure>
 
 ## The SBOM maintains itself
 

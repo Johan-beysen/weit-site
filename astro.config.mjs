@@ -28,6 +28,9 @@ export default defineConfig({
   // Cloudflare-adapter zet dit om naar een echte 301 in dist/_redirects.
   redirects: {
     '/nulmeting': { status: 301, destination: '/cyberveiligheidsplan' },
+    // Projectpagina heette eerst "SBOM Monitor".
+    '/projects/sbom-monitor': { status: 301, destination: '/projects/software-security-waakhond' },
+    '/en/projects/sbom-monitor': { status: 301, destination: '/en/projects/software-security-waakhond' },
   },
   i18n: {
     locales: ['nl', 'en'],
