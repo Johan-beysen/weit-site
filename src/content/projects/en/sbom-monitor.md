@@ -39,7 +39,7 @@ The hard work has already been done by people who are better at it. Building my 
 
 The sauce is in the details:
 
-- **No noise.** A vulnerability is reported once. If it comes back after being fixed, I do hear about it.
+- **One alert, no repeats.** A vulnerability is reported once, unless it turns up again after the fix has been applied.
 - **A solution, not just a problem.** Every alert shows the severity and, if there is one, the version that fixes it.
 - **A daily status per project.** Even when everything is fine, I get a message with an overview per project. If it stays quiet, I know something is broken.
 - **Not checked is not the same as safe.** If a project cannot be retrieved, the message says so and gives the reason. Open vulnerabilities are not quietly ticked off as resolved.

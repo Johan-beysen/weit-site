@@ -39,7 +39,7 @@ Het moeilijke werk is al gedaan door mensen die er beter in zijn. Een eigen kwet
 
 Het sausje zit in de details:
 
-- **Geen ruis.** Een kwetsbaarheid wordt één keer gemeld. Duikt ze na een oplossing opnieuw op, dan hoor ik dat wel.
+- **Eén melding, geen herhaling.** Een kwetsbaarheid wordt één keer gemeld, tenzij ze na het doorvoeren van de oplossing opnieuw opduikt.
 - **Een oplossing, niet alleen een probleem.** Bij elke melding staat de ernst en, als die er is, de versie waarin het opgelost is.
 - **Elke dag een status per project.** Ook als alles in orde is, komt er een melding met een overzicht per project. Blijft het stil, dan weet ik dat er iets stuk is.
 - **Niet gecontroleerd is niet hetzelfde als veilig.** Lukt het ophalen van een project niet, dan staat dat er met de reden bij. Openstaande kwetsbaarheden worden dan niet stilletjes als opgelost afgevinkt.
