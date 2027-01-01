@@ -13,7 +13,7 @@ Only a small part of a modern website or application is your own code. The rest 
 What is safe today can have a known vulnerability tomorrow, without a single character of your project changing. So the question is not only "is this secure at delivery?", but also: **who notices when that changes?**
 
 <figure>
-  <img src="/projects/software-security-waakhond/hoe-het-werkt-en.svg" alt="Diagram: the ingredient list of your project and a database of known flaws feed the Software Security Watchdog, which compares them every day and produces a notification, a dashboard and an action item" width="640" height="400" loading="lazy" />
+  <img src="/projects/software-security-waakhond/hoe-het-werkt-en.webp" alt="Diagram: the ingredient list of your project and a database of known flaws feed the Software Security Watchdog, which compares them every day and produces a notification, a dashboard and an action item" width="640" height="400" loading="lazy" />
   <figcaption>How it works, in one picture.</figcaption>
 </figure>
 

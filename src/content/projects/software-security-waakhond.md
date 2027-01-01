@@ -13,7 +13,7 @@ Een moderne website of applicatie bestaat maar voor een klein deel uit eigen cod
 Wat vandaag veilig is, kan morgen een bekende kwetsbaarheid hebben zonder dat er één letter aan je project veranderd is. De vraag is dus niet alleen "is dit veilig bij oplevering?", maar ook: **wie merkt het als dat verandert?**
 
 <figure>
-  <img src="/projects/software-security-waakhond/hoe-het-werkt-nl.svg" alt="Schema: de ingrediëntenlijst van je project en een databank met bekende lekken gaan naar de Software Security Waakhond, die elke dag vergelijkt en zorgt voor een melding, een dashboard en een actiepunt" width="640" height="400" loading="lazy" />
+  <img src="/projects/software-security-waakhond/hoe-het-werkt-nl.webp" alt="Schema: de ingrediëntenlijst van je project en een databank met bekende lekken gaan naar de Software Security Waakhond, die elke dag vergelijkt en zorgt voor een melding, een dashboard en een actiepunt" width="640" height="400" loading="lazy" />
   <figcaption>Hoe het werkt, in één beeld.</figcaption>
 </figure>
 
