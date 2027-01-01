@@ -13,7 +13,7 @@ Een moderne website of applicatie bestaat maar voor een klein deel uit eigen cod
 Wat vandaag veilig is, kan morgen een bekende kwetsbaarheid hebben zonder dat er één letter aan je project veranderd is. De vraag is dus niet alleen "is dit veilig bij oplevering?", maar ook: **wie merkt het als dat verandert?**
 
 <figure>
-  <img src="/projects/software-security-waakhond/hoe-het-werkt-nl.webp" alt="Schema: de ingrediëntenlijst van je project en een databank met bekende lekken gaan naar de Software Security Waakhond, die elke dag vergelijkt en zorgt voor een melding, een dashboard en een actiepunt" width="640" height="400" loading="lazy" />
+  <img src="/images/software-security-waakhond/hoe-het-werkt-nl.webp" alt="Schema: de ingrediëntenlijst van je project en een databank met bekende lekken gaan naar de Software Security Waakhond, die elke dag vergelijkt en zorgt voor een melding, een dashboard en een actiepunt" width="640" height="400" loading="lazy" />
   <figcaption>Hoe het werkt, in één beeld.</figcaption>
 </figure>
 
@@ -53,12 +53,12 @@ Het sausje zit in de details:
 - **Een geheugen.** Een afgeschermd dashboard toont wat openstaat, wat opgelost is en hoe dat evolueert. Met een knop om meteen opnieuw te scannen, want na een update wil ik niet tot morgen wachten.
 
 <figure>
-  <img src="/projects/software-security-waakhond/melding.webp" alt="Voorbeeld van twee meldingen: een kritieke kwetsbaarheid in het project webshop met de versie die ze oplost, en het dagelijkse overzicht met een status per project" width="720" height="392" loading="lazy" />
+  <img src="/images/software-security-waakhond/melding.webp" alt="Voorbeeld van twee meldingen: een kritieke kwetsbaarheid in het project webshop met de versie die ze oplost, en het dagelijkse overzicht met een status per project" width="720" height="392" loading="lazy" />
   <figcaption>Zo ziet een melding eruit. Nagemaakt voorbeeld met fictieve projecten.</figcaption>
 </figure>
 
 <figure>
-  <img src="/projects/software-security-waakhond/dashboard.webp" alt="Dashboard met het aantal openstaande en opgeloste kwetsbaarheden, de verdeling per ernst, de evolutie over tijd en de details per project" width="1100" height="1030" loading="lazy" />
+  <img src="/images/software-security-waakhond/dashboard.webp" alt="Dashboard met het aantal openstaande en opgeloste kwetsbaarheden, de verdeling per ernst, de evolutie over tijd en de details per project" width="1100" height="1030" loading="lazy" />
   <figcaption>Het dashboard, met fictieve projecten en cijfers.</figcaption>
 </figure>
 

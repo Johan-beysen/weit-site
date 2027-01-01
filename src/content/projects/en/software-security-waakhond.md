@@ -13,7 +13,7 @@ Only a small part of a modern website or application is your own code. The rest 
 What is safe today can have a known vulnerability tomorrow, without a single character of your project changing. So the question is not only "is this secure at delivery?", but also: **who notices when that changes?**
 
 <figure>
-  <img src="/projects/software-security-waakhond/hoe-het-werkt-en.webp" alt="Diagram: the ingredient list of your project and a database of known flaws feed the Software Security Watchdog, which compares them every day and produces a notification, a dashboard and an action item" width="640" height="400" loading="lazy" />
+  <img src="/images/software-security-waakhond/hoe-het-werkt-en.webp" alt="Diagram: the ingredient list of your project and a database of known flaws feed the Software Security Watchdog, which compares them every day and produces a notification, a dashboard and an action item" width="640" height="400" loading="lazy" />
   <figcaption>How it works, in one picture.</figcaption>
 </figure>
 
@@ -53,12 +53,12 @@ The sauce is in the details:
 - **A memory.** A private dashboard shows what is open, what has been resolved and how that evolves. With a button to scan again right away, because after an update I do not want to wait until tomorrow.
 
 <figure>
-  <img src="/projects/software-security-waakhond/melding.webp" alt="Example of two notifications: a critical vulnerability in a project called webshop with the version that fixes it, and the daily overview with a status per project" width="720" height="392" loading="lazy" />
+  <img src="/images/software-security-waakhond/melding.webp" alt="Example of two notifications: a critical vulnerability in a project called webshop with the version that fixes it, and the daily overview with a status per project" width="720" height="392" loading="lazy" />
   <figcaption>What a notification looks like (in Dutch). Recreated example with fictional projects.</figcaption>
 </figure>
 
 <figure>
-  <img src="/projects/software-security-waakhond/dashboard.webp" alt="Dashboard with the number of open and resolved vulnerabilities, the breakdown by severity, the trend over time and the details per project" width="1100" height="1030" loading="lazy" />
+  <img src="/images/software-security-waakhond/dashboard.webp" alt="Dashboard with the number of open and resolved vulnerabilities, the breakdown by severity, the trend over time and the details per project" width="1100" height="1030" loading="lazy" />
   <figcaption>The dashboard (in Dutch), with fictional projects and figures.</figcaption>
 </figure>
 
